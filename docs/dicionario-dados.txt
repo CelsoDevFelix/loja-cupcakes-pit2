@@ -1,0 +1,32 @@
+DICIONARIO DE DADOS - LOJA DE CUPCAKES
+
+Tabela Categorias:
+- Id (int, PK): codigo da categoria
+- Nome (texto): nome da categoria
+
+Tabela Produtos:
+- Id (int, PK): codigo do cupcake
+- Nome (texto): nome do produto
+- Sabor (texto): sabor do cupcake
+- Tamanho (texto): Mini, Tradicional ou Festa
+- Ocasiao (texto): Dia a Dia, Aniversario, Casamento
+- Destaque (bool): se aparece em destaque
+- Preco (decimal): valor unitario
+- Estoque (int): quantidade disponivel
+- Ativo (bool): se esta disponivel para venda
+- Descricao (texto): detalhes do produto
+- CategoriaId (int, FK): liga com Categorias
+
+Tabela Clientes:
+- Id (int, PK): codigo do cliente
+- Nome, Email, Telefone, Senha: dados de acesso
+- Rua, Numero, Complemento, Referencia, Cidade, Cep: endereco de entrega
+
+Tabela Pedidos:
+- Id (int, PK): numero do pedido
+- DataPedido (datetime): data da compra
+- Status (texto): status atual da entrega
+- ValorTotal (decimal): total do pedido
+- FormaPagamento (texto): Pix, Cartao ou Dinheiro
+- EnderecoEntrega (texto): endereco usado no pedido
+- ClienteId (int, FK): liga com Clientes

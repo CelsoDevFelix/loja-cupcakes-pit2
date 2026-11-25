@@ -1,0 +1,7 @@
+MANUAL DE USO - LOJA DE CUPCAKES
+
+1. Tela Inicial: mostra os cupcakes disponiveis. Da para filtrar por sabor, tamanho, ocasiao ou buscar pelo nome.
+2. Carrinho: clique em Adicionar ao Carrinho e depois va no menu Carrinho para alterar quantidade ou remover.
+3. Cadastro e Login: crie uma conta com seus dados e endereco para poder finalizar a compra.
+4. Checkout: escolha a forma de pagamento e confirme o pedido.
+5. Meus Pedidos: acompanhe o status dos pedidos feitos.
