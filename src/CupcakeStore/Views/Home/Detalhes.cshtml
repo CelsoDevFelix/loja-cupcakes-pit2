@@ -1,0 +1,16 @@
+@model CupcakeStore.Models.Produto
+
+<h1>@Model.Nome</h1>
+<p><strong>Sabor:</strong> @Model.Sabor</p>
+<p><strong>Tamanho:</strong> @Model.Tamanho</p>
+<p><strong>Ocasiao:</strong> @Model.Ocasiao</p>
+<p>@Model.Descricao</p>
+<p class="preco">R$ @Model.Preco.ToString("F2")</p>
+<p>Estoque: @Model.Estoque unidades</p>
+
+<form method="post" action="/Carrinho/Adicionar">
+    <input type="hidden" name="produtoId" value="@Model.Id" />
+    <button type="submit">Adicionar ao Carrinho</button>
+</form>
+<br />
+<a href="/">Voltar</a>

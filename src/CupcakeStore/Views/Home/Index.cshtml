@@ -1,0 +1,47 @@
+@model List<CupcakeStore.Models.Produto>
+
+<h1>Vitrine de Cupcakes</h1>
+
+<form method="get" class="filtros">
+    <input type="text" name="busca" placeholder="Buscar por nome..." />
+    <select name="sabor">
+        <option value="">Sabor (Todos)</option>
+        <option value="Chocolate">Chocolate</option>
+        <option value="Red Velvet">Red Velvet</option>
+        <option value="Morango">Morango</option>
+        <option value="Limao">Limao</option>
+        <option value="Pistache">Pistache</option>
+        <option value="Doce de Leite">Doce de Leite</option>
+    </select>
+    <select name="tamanho">
+        <option value="">Tamanho (Todos)</option>
+        <option value="Mini">Mini</option>
+        <option value="Tradicional">Tradicional</option>
+        <option value="Festa">Festa</option>
+    </select>
+    <select name="ocasiao">
+        <option value="">Ocasiao (Todas)</option>
+        <option value="Dia a Dia">Dia a Dia</option>
+        <option value="Aniversario">Aniversario</option>
+        <option value="Casamento">Casamento</option>
+        <option value="Infantil">Infantil</option>
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+
+<div class="grade">
+@foreach (var p in Model)
+{
+    <div class="cartao">
+        <h3>@p.Nome</h3>
+        <p>@p.Sabor - @p.Tamanho - @p.Ocasiao</p>
+        <p>@p.Descricao</p>
+        <p class="preco">R$ @p.Preco.ToString("F2")</p>
+        <form method="post" action="/Carrinho/Adicionar">
+            <input type="hidden" name="produtoId" value="@p.Id" />
+            <button type="submit" onclick="return avisarCarrinho('@p.Nome')">Adicionar ao Carrinho</button>
+            <a href="/Home/Detalhes/@p.Id">Ver detalhes</a>
+        </form>
+    </div>
+}
+</div>

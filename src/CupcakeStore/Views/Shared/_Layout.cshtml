@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loja de Cupcakes</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topo">
+        <div class="container menu">
+            <strong>Loja de Cupcakes</strong>
+            <nav>
+                <a href="/">Vitrine</a>
+                <a href="/Home/Personalizado">Encomendas</a>
+                <a href="/Carrinho">Carrinho</a>
+                @if (Context.Session.GetInt32("clienteId") != null)
+                {
+                    <a href="/Conta/MeusPedidos">Meus Pedidos</a>
+                    <a href="/Conta/Sair">Sair (@Context.Session.GetString("clienteNome"))</a>
+                }
+                else
+                {
+                    <a href="/Conta/Login">Login</a>
+                    <a href="/Conta/Cadastro">Cadastro</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto Integrador II - Celso Pedro Felix</p>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>

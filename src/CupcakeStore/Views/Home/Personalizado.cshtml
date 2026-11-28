@@ -1,0 +1,19 @@
+<h1>Cupcakes para Datas Comemorativas</h1>
+
+@if (ViewBag.Mensagem != null)
+{
+    <p class="sucesso">@ViewBag.Mensagem</p>
+}
+
+<form method="post" class="formulario">
+    <label>Tema / Ocasiao:</label>
+    <input type="text" name="tema" required />
+
+    <label>Quantidade:</label>
+    <input type="number" name="quantidade" value="20" min="10" required />
+
+    <label>Data do Evento:</label>
+    <input type="date" name="dataEvento" required />
+
+    <button type="submit">Enviar Pedido</button>
+</form>
