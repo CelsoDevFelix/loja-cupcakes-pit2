@@ -1,0 +1,55 @@
+@model List<CupcakeStore.Models.ItemCarrinho>
+
+<h1>Carrinho de Compras</h1>
+
+@if (TempData["Erro"] != null)
+{
+    <p class="erro">@TempData["Erro"]</p>
+}
+
+@if (Model.Count == 0)
+{
+    <p>Seu carrinho esta vazio. <a href="/">Ver cupcakes</a></p>
+}
+else
+{
+    <table class="tabela">
+        <tr>
+            <th>Produto</th>
+            <th>Preco</th>
+            <th>Quantidade</th>
+            <th>Subtotal</th>
+            <th>Acao</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>R$ @item.Preco.ToString("F2")</td>
+                <td>
+                    <form method="post" action="/Carrinho/Alterar" style="display:inline;">
+                        <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                        <input type="hidden" name="quantidade" value="@(item.Quantidade - 1)" />
+                        <button type="submit">-</button>
+                    </form>
+                    <span>@item.Quantidade</span>
+                    <form method="post" action="/Carrinho/Alterar" style="display:inline;">
+                        <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                        <input type="hidden" name="quantidade" value="@(item.Quantidade + 1)" />
+                        <button type="submit">+</button>
+                    </form>
+                </td>
+                <td>R$ @item.Subtotal.ToString("F2")</td>
+                <td>
+                    <form method="post" action="/Carrinho/Remover">
+                        <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                        <button type="submit" onclick="return confirmarRemocao()">Remover</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <h3>Total: R$ @Model.Sum(x => x.Subtotal).ToString("F2")</h3>
+    <a class="botao" href="/Checkout">Finalizar Compra</a>
+}

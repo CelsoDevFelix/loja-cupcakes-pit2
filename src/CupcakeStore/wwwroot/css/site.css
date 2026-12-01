@@ -1,0 +1,113 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #fafafa;
+    color: #222;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.topo {
+    background-color: #6b2d5c;
+    color: white;
+    padding: 10px 0;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros input, .filtros select, .filtros button {
+    padding: 8px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.cartao {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+button, .botao {
+    background-color: #6b2d5c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    max-width: 450px;
+    gap: 8px;
+}
+
+.formulario input, .formulario select {
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.tabela th, .tabela td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.erro {
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+.sucesso {
+    color: #1b5e20;
+    font-weight: bold;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    font-size: 13px;
+}
