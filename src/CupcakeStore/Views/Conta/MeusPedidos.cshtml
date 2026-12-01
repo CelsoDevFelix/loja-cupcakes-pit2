@@ -1,0 +1,25 @@
+@model List<CupcakeStore.Models.Pedido>
+
+<h1>Meus Pedidos</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Nenhum pedido encontrado.</p>
+}
+else
+{
+    foreach (var p in Model)
+    {
+        <div class="cartao" style="margin-bottom:15px;">
+            <p><strong>Pedido #@p.Id</strong> - @p.DataPedido.ToString("dd/MM/yyyy HH:mm") - Status: <strong>@p.Status</strong></p>
+            <p>Pagamento: @p.FormaPagamento | Entrega: @p.EnderecoEntrega</p>
+            <ul>
+                @foreach (var item in p.Itens)
+                {
+                    <li>@item.Quantidade x @item.Produto?.Nome (R$ @item.Subtotal.ToString("F2"))</li>
+                }
+            </ul>
+            <p><strong>Total: R$ @p.ValorTotal.ToString("F2")</strong></p>
+        </div>
+    }
+}
