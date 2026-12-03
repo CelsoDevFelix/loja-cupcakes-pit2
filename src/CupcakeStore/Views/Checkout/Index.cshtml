@@ -1,0 +1,17 @@
+@model CupcakeStore.Models.Cliente
+
+<h1>Finalizar Compra</h1>
+
+<form method="post" action="/Checkout/Finalizar" class="formulario">
+    <label>Endereco de Entrega:</label>
+    <input type="text" name="enderecoEntrega" value="@Model.Rua, @Model.Numero - @Model.Cidade (@Model.Cep)" required />
+
+    <label>Forma de Pagamento:</label>
+    <select name="formaPagamento">
+        <option value="Pix">Pix</option>
+        <option value="Cartao de Credito">Cartao de Credito</option>
+        <option value="Dinheiro">Dinheiro na entrega</option>
+    </select>
+
+    <button type="submit">Confirmar Pedido</button>
+</form>

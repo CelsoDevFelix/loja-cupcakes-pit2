@@ -1,0 +1,8 @@
+@model CupcakeStore.Models.Pedido
+
+<h1>Pedido Confirmado!</h1>
+<p>Numero do pedido: <strong>#@Model.Id</strong></p>
+<p>Status: @Model.Status</p>
+<p>Forma de pagamento: @Model.FormaPagamento</p>
+<p>Total: R$ @Model.ValorTotal.ToString("F2")</p>
+<a href="/Conta/MeusPedidos">Acompanhar meu pedido</a>
