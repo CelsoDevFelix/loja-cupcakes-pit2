@@ -18,7 +18,8 @@ public class HomeController : Controller
 
         if (!string.IsNullOrEmpty(busca))
         {
-            lista = lista.Where(p => p.Nome.Contains(busca)).ToList();
+            var termo = busca.Trim().ToLower();
+            lista = lista.Where(p => p.Nome.ToLower().Contains(termo)).ToList();
         }
         if (!string.IsNullOrEmpty(sabor))
         {
