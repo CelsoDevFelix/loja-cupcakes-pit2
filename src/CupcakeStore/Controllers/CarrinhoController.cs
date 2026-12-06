@@ -68,8 +68,10 @@ public class CarrinhoController : Controller
             if (quantidade <= 0)
                 carrinho.Remove(item);
             else
+            {
                 var prod = _db.Produtos.Find(produtoId);
                 if (prod != null && quantidade > prod.Estoque) { TempData["Erro"] = "Limite de estoque atingido: " + prod.Estoque; item.Quantidade = prod.Estoque; } else { item.Quantidade = quantidade; }
+            }
         }
         SalvarCarrinho(carrinho);
         return RedirectToAction("Index");
