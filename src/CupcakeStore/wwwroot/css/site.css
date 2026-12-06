@@ -111,3 +111,5 @@ button, .botao {
     border-top: 1px solid #ddd;
     font-size: 13px;
 }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ff9800; outline-offset: 2px; }
